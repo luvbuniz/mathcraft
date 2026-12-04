@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id), core = window.StackadooTransfer;
   let releaseWorld = () => {};
   let source = null, instance = null, starting = false, importing = false, localSource = false, pendingOriginal = null, lookupVersion = 0, findAfterSignIn = false;
-  const BETA_JS = 'twa1';   // bump with the ?v= in play.html; printed in the console so testers can tell what is live
+  const BETA_JS = 'trim13b';   // bump with the ?v= in play.html; printed in the console so testers can tell what is live
   const say = text => { $('status').textContent = text; };
   // cache6 (Pip dojo9: one reload in ~17 sat at 70% 'Opening the game…' for 2.5+ min with the console silent after
   // Unity's cached-code lines): every loading step is logged with its time, every device-storage read has a time
@@ -140,8 +140,15 @@
         if (got !== part.bytes) { writer?.abort().catch(() => {}); throw Error('A game file did not download correctly. Please reload and try again.'); }
         bytes = into.buffer;
       } else bytes = await download.arrayBuffer();
-      const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
-      if (bytes.byteLength !== part.bytes || hash !== part.sha256) { writer?.abort().catch(() => {}); throw Error('A game file did not download correctly. Please reload and try again.'); }
+      if (bytes.byteLength !== part.bytes) { writer?.abort().catch(() => {}); throw Error('A game file did not download correctly. Please reload and try again.'); }
+      if (window.crypto && crypto.subtle && typeof crypto.subtle.digest === 'function') {
+        const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
+        if (hash !== part.sha256) { writer?.abort().catch(() => {}); throw Error('A game file did not download correctly. Please reload and try again.'); }
+      } else if (window.isSecureContext) {
+        writer?.abort().catch(() => {}); throw Error('This browser cannot verify the game download.');
+      } else {
+        console.warn('[Stackadoo load] skipping SHA-256 on non-HTTPS LAN preview');
+      }
       if (part === parts[parts.length - 1]) size = new DataView(bytes).getUint32(bytes.byteLength - 4, true);   // gzip footer: unpacked size
       if (writer) await limit(writer.write(new Uint8Array(bytes)), 'saving part to the device', 60000); else pieces.push(bytes);
       bytes = null; done += part.bytes; show(done, false, 0);
@@ -558,16 +565,32 @@
         const response = await fetch('game-config.json', {cache:'no-store'});
         if (!response.ok) throw Error('The browser game is not available yet. Please try again later.');
         const config = await response.json();
+        function pickTextureFormat(cfg) {
+          if (!cfg || !cfg.etc2 || !cfg.etc2.dataParts) return { format: 'dxt', parts: cfg.dataParts, cacheKey: cfg.buildVersion };
+          try {
+            const c = document.createElement('canvas');
+            const gl = c.getContext('webgl2') || c.getContext('webgl');
+            if (gl) {
+              const hasEtc = !!gl.getExtension('WEBGL_compressed_texture_etc');
+              const hasS3tc = !!gl.getExtension('WEBGL_compressed_texture_s3tc');
+              try { gl.getExtension('WEBGL_lose_context')?.loseContext(); } catch {}
+              if (hasEtc && !hasS3tc) return { format: 'etc2', parts: cfg.etc2.dataParts, cacheKey: cfg.buildVersion + '-etc2' };
+            }
+          } catch {}
+          return { format: 'dxt', parts: cfg.dataParts, cacheKey: cfg.buildVersion };
+        }
+        const tex = pickTextureFormat(config);
         $('setup').hidden = true; $('game').hidden = false; document.body.classList.add('playing'); $('loading').hidden = false; progress(.02, .05);
-        stage('config ' + config.buildVersion + (fromNetwork ? ' (retry after a stall: fresh download)' : '')); startWatchdog();
+        stage('config ' + config.buildVersion + ' (tex ' + tex.format + ')' + (fromNetwork ? ' (retry after a stall: fresh download)' : '')); startWatchdog();
+        stage('texture format: ' + tex.format);
         // Keep the game on this device: each build is stored once in Cache Storage (named by buildVersion; files are
         // keyed by their ?v=<sha> URLs), so later visits load the world without downloading it again. Older builds'
         // copies are removed when the version changes. If storage is unavailable (private mode, quota) we just download.
         await betaWorkerInCharge();
-        const store = await openGameStore(config.buildVersion); progress(.04, .06);
-        console.log('[Stackadoo web] beta.js ' + BETA_JS + ' | game-config ' + config.buildVersion + ' | unity ' + (config.unityCommit || '?') + (config.webDeploy ? ' | deploy ' + config.webDeploy : ''));
-        if (config.dataParts) {
-          const total = config.dataParts.reduce((sum, part) => sum + part.bytes, 0);
+        const store = await openGameStore(tex.cacheKey); progress(.04, .06);
+        console.log('[Stackadoo web] beta.js ' + BETA_JS + ' | game-config ' + config.buildVersion + ' | tex ' + tex.format + ' | unity ' + (config.unityCommit || '?') + (config.webDeploy ? ' | deploy ' + config.webDeploy : ''));
+        if (tex.parts) {
+          const total = tex.parts.reduce((sum, part) => sum + part.bytes, 0);
           // Download: 5% -> 75% by bytes (it creeps toward the end of the part being downloaded). Then Unity: 75% -> 99%.
           const show = (done, saved, partBytes = 0) => {
             if (saved) { progress(.2, .3); loadTitle('Opening your world…'); $('load-tip').textContent = 'Your world is saved on this device, so no big download this time.'; }
@@ -579,11 +602,11 @@
           if (world) { stage('saved world found (' + Math.round(world.size / 1048576) + ' MB)'); show(total, true); }
           else {
             const unpack = !!(store && window.DecompressionStream);
-            if (!unpack) { const w0 = await downloadWorld(config.dataParts, store, show, false); w0.packed = true; world = w0; } else
-            try { world = await downloadWorld(config.dataParts, store, show, unpack); }
-            catch (e) { const why = (e && e.message) || String(e); if (!unpack || /^A game/.test(why)) throw e; stage('saving on the device failed (' + why + '), playing from the download'); try { await limit(store.cache.delete(WORLD), 'saved world delete'); } catch {} world = await downloadWorld(config.dataParts, store, show, false); world.packed = true; }   // storage full etc.: play from the download
+            if (!unpack) { const w0 = await downloadWorld(tex.parts, store, show, false); w0.packed = true; world = w0; } else
+            try { world = await downloadWorld(tex.parts, store, show, unpack); }
+            catch (e) { const why = (e && e.message) || String(e); if (!unpack || /^A game/.test(why)) throw e; stage('saving on the device failed (' + why + '), playing from the download'); try { await limit(store.cache.delete(WORLD), 'saved world delete'); } catch {} world = await downloadWorld(tex.parts, store, show, false); world.packed = true; }   // storage full etc.: play from the download
           }
-          config.dataUrl = WORLD_URL; releaseWorld = handWorldToUnity(world, config.dataParts); world = null;   // memory (phones): read once into the buffer Unity keeps
+          config.dataUrl = WORLD_URL; releaseWorld = handWorldToUnity(world, tex.parts); world = null;   // memory (phones): read once into the buffer Unity keeps
           $('load-message').textContent = 'Opening the game…'; progress(unityFrom, unityFrom + .05);
         }
         stage('loading the Unity loader');
@@ -618,7 +641,43 @@
     }
   };
   function closeWebsiteControls() { $('website-tools').hidden=true; $('website-controls').setAttribute('aria-expanded','false'); $('website-controls').textContent='⋯'; }
-  $('website-controls').onclick=()=>{ const open=$('website-tools').hidden; $('website-tools').hidden=!open; $('website-controls').setAttribute('aria-expanded',String(open)); $('website-controls').textContent=open?'Close website controls':'⋯'; };
+  function openWebsiteControls() { $('website-tools').hidden=false; $('website-controls').setAttribute('aria-expanded','true'); $('website-controls').textContent='Close website controls'; }
+  function askGrownUpGate(onAllowed) {
+    const dlg = $('grownup-gate-dialog');
+    if (!dlg) { onAllowed(); return; }
+    let stopHold = () => {};
+    const cleanup = () => { stopHold(); dlg.onclose = null; };
+    stopHold = holdButton($('grownup-gate-hold'), () => { cleanup(); dlg.close(); onAllowed(); });
+    $('grownup-gate-cancel').onclick = () => { cleanup(); dlg.close(); };
+    dlg.onclose = cleanup;
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    dlg.showModal();
+    $('grownup-gate-hold').focus();
+  }
+  $('website-controls').onclick=()=>{ const open=$('website-tools').hidden; if (!open) { closeWebsiteControls(); return; } askGrownUpGate(openWebsiteControls); };
+  // WebGL context loss recovery (Google Play App Stability on 4 GB devices / app backgrounding).
+  $('unity-canvas').addEventListener('webglcontextlost', event => {
+    event.preventDefault();
+    console.warn('[Stackadoo web] webglcontextlost detected');
+    if ($('context-lost-banner')) return;
+    const banner = document.createElement('div');
+    banner.id = 'context-lost-banner';
+    banner.setAttribute('role', 'alert');
+    banner.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:rgba(255,248,231,0.96);color:#173b4e;font:600 20px system-ui,sans-serif;text-align:center;';
+    banner.innerHTML = '<h2 style="margin:0;font-size:26px">Stackadoo paused for a moment</h2><p style="margin:0;max-width:440px;font-weight:400">Your progress is saved. Tap below to pick up right where you left off.</p>';
+    const btn = document.createElement('button');
+    btn.className = 'button green';
+    btn.textContent = 'Resume game';
+    btn.style.cssText = 'font-size:20px;min-height:52px;padding:12px 28px;cursor:pointer;';
+    btn.onclick = () => location.reload();
+    banner.append(btn);
+    document.body.append(banner);
+  }, false);
+  $('unity-canvas').addEventListener('webglcontextrestored', () => {
+    console.log('[Stackadoo web] webglcontextrestored');
+    const banner = $('context-lost-banner');
+    if (banner) banner.remove();
+  }, false);
   $('game-account').onclick=()=>$('signin-dialog').showModal();
   $('retry-transfer').onclick=()=>{if(importing)return; closeWebsiteControls(); document.body.classList.remove('playing'); $('setup').hidden=false;$('game').hidden=true;$('check-local').focus();};
   $('dismiss-transfer').onclick=()=>{document.querySelector('.transfer-notice').hidden=true;};

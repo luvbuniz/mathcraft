@@ -1,50 +1,70 @@
 {
-  "loaderUrl": "Build/WebBeta.loader.js?v=b1f8ab7a6d5c8c01",
+  "loaderUrl": "Build/WebBeta.loader.js?v=0e45c47b9f495c6d",
   "dataParts": [
     {
-      "url": "Build/world-data-00.part?v=cd000a9aa509b59c",
+      "url": "Build/world-data-00.part?v=5bdeae122c2ad8ba",
       "bytes": 20971520,
-      "sha256": "cd000a9aa509b59cf81990533bef4f037e7533d0a4ec57b9045a0199e25ae55b"
+      "sha256": "5bdeae122c2ad8ba2fcafe10401867bbe35699f66b9ca9338deda0631191d947"
     },
     {
-      "url": "Build/world-data-01.part?v=83cebd55b2b8a0c3",
+      "url": "Build/world-data-01.part?v=7d59df54abf7a675",
       "bytes": 20971520,
-      "sha256": "83cebd55b2b8a0c33116c9e8344f9d8ada8cf92f1ccee42c2f1ddd91969307ec"
+      "sha256": "7d59df54abf7a675cf845fcf58d3b1fc23dd8a10bccbfd693682c530c0618d16"
     },
     {
-      "url": "Build/world-data-02.part?v=8beac0c179fd5188",
+      "url": "Build/world-data-02.part?v=8d3ae03cee65145e",
       "bytes": 20971520,
-      "sha256": "8beac0c179fd5188ab9783933f279e7343c801f66b46092b450995ed1e65be40"
+      "sha256": "8d3ae03cee65145e5bc601adf53381a1fb3df0cf178040d3202ed42038125d82"
     },
     {
-      "url": "Build/world-data-03.part?v=5aada6d218023572",
+      "url": "Build/world-data-03.part?v=1e55ef20a659c161",
       "bytes": 20971520,
-      "sha256": "5aada6d21802357234b19a436a495956bbb7696addeefc9d996247c57dcd4eb1"
+      "sha256": "1e55ef20a659c16183985058214640ca1530566f97568ef16b5dedd875d91028"
     },
     {
-      "url": "Build/world-data-04.part?v=1f9245a41518c9f2",
-      "bytes": 20971520,
-      "sha256": "1f9245a41518c9f2b1bd55c839a55536b2f2fa9117187d6f407fa6401d02071a"
-    },
-    {
-      "url": "Build/world-data-05.part?v=438c0a75b88d1afe",
-      "bytes": 20971520,
-      "sha256": "438c0a75b88d1afeb9e78953989ea58689f81e3f07fcdddf778eb8bddb9017f8"
-    },
-    {
-      "url": "Build/world-data-06.part?v=c391ec5ac5e2afff",
-      "bytes": 10949723,
-      "sha256": "c391ec5ac5e2afffcc475d43b6b2fe6d4bd3ee068e38b12b92c4a43c478e73ac"
+      "url": "Build/world-data-04.part?v=3f634e72822fa3e4",
+      "bytes": 10161074,
+      "sha256": "3f634e72822fa3e417dd5e7d61f88ff3c434931b1a839bba32091f41ade262a9"
     }
   ],
-  "frameworkUrl": "Build/WebBeta.framework.js.unityweb?v=334b1bb751718941",
-  "codeUrl": "Build/WebBeta.wasm.unityweb?v=5977fc7f592d2d1c",
+  "frameworkUrl": "Build/WebBeta.framework.js.unityweb?v=011e4b62d22bf88a",
+  "codeUrl": "Build/WebBeta.wasm.unityweb?v=59593ad0ec447ab6",
   "streamingAssetsUrl": "StreamingAssets",
   "companyName": "Stackadoo",
   "productName": "Stackadoo Browser Beta",
-  "productVersion": "2026.11.30-fresh-decks1",
+  "productVersion": "2026.12.03-trim13b-etc2-kbd",
   "autoSyncPersistentDataPath": true,
-  "buildVersion": "2026.11.30-fresh-decks1",
-  "unityCommit": "5688ec6",
-  "sourceManifestSha256": "6827298bc0c385fd07c51ba390204024c37767832ba01f1522e1b14dcb792f7f"
+  "buildVersion": "2026.12.03-trim13b-etc2-kbd",
+  "unityCommit": "a0abc7a",
+  "sourceManifestSha256": "5798ab7a5ead68d8063c489e63ee404f389a0ec7022461274f9e9e80ea52c211",
+  "etc2": {
+    "dataParts": [
+      {
+        "url": "Build/etc2/world-data-00.part?v=40872fcac4a5744b",
+        "bytes": 20971520,
+        "sha256": "40872fcac4a5744b4c18f0f18aecb8f22a06b8da5922b3160681b71eaaed2af5"
+      },
+      {
+        "url": "Build/etc2/world-data-01.part?v=475fb2e7ce5c8561",
+        "bytes": 20971520,
+        "sha256": "475fb2e7ce5c85614f2b9c5626184cc7661d19d81b7811d0fd0da0499db68600"
+      },
+      {
+        "url": "Build/etc2/world-data-02.part?v=b099d3b041101fdc",
+        "bytes": 20971520,
+        "sha256": "b099d3b041101fdca53ffebfe05ad0aab51cbe9db638bde2fa4cafeb59d5a84a"
+      },
+      {
+        "url": "Build/etc2/world-data-03.part?v=5adcf6ae570d96d6",
+        "bytes": 20971520,
+        "sha256": "5adcf6ae570d96d60f4cf6eeeebf0b861a3f500a8846823d51bb697b252b7a87"
+      },
+      {
+        "url": "Build/etc2/world-data-04.part?v=27bcd60b60a4a560",
+        "bytes": 18136930,
+        "sha256": "27bcd60b60a4a560aa7ca655d138f4b2b069742e6ef062be3dba7b4aea57b486"
+      }
+    ],
+    "sourceManifestSha256": "c286b19d29e7ce9104232745db546908696538dd2b5861b5d77b8154ed6ed76a"
+  }
 }
