@@ -1,50 +1,70 @@
 {
-  "loaderUrl": "Build/WebBeta.loader.js?v=72b70b7833144a02",
+  "loaderUrl": "Build/WebBeta.loader.js?v=8bf565e8c28b6f56",
   "dataParts": [
     {
-      "url": "Build/world-data-00.part?v=c50cc35e23afb4eb",
+      "url": "Build/world-data-00.part?v=6c498715001d4589",
       "bytes": 20971520,
-      "sha256": "c50cc35e23afb4eb7abd9d96c13578c00cbc9b7e2a0a0f7e841053254341d4bf"
+      "sha256": "6c498715001d45897970a69c542ceb701045b83020c6edf33abafe657f045f04"
     },
     {
-      "url": "Build/world-data-01.part?v=1e92068d71b43bb9",
+      "url": "Build/world-data-01.part?v=f88aa140de2614b7",
       "bytes": 20971520,
-      "sha256": "1e92068d71b43bb92e9732cacc9ba9697eb032ee00e2d1da98b87759afb8f719"
+      "sha256": "f88aa140de2614b72a023e06dec495e5821b9c28769549082e82d4161384fdcd"
     },
     {
-      "url": "Build/world-data-02.part?v=2774639d001d65e0",
+      "url": "Build/world-data-02.part?v=b1db23eec9df18af",
       "bytes": 20971520,
-      "sha256": "2774639d001d65e0a635790cfd882aa724070221a34555b6a1c3f9155fa38659"
+      "sha256": "b1db23eec9df18af2f15c238bd385bddb793feab3c86b23dac035c029b7dce70"
     },
     {
-      "url": "Build/world-data-03.part?v=9b62b696a7656f88",
+      "url": "Build/world-data-03.part?v=74c4b147ea5f1586",
       "bytes": 20971520,
-      "sha256": "9b62b696a7656f88f7e624ce6e2ab3232194f3ea7103e8f77760e7aa40c7cd4f"
+      "sha256": "74c4b147ea5f1586bcfebec966924f823efcc4642dc17a116af54ceeb47925d9"
     },
     {
-      "url": "Build/world-data-04.part?v=d980db8d4d99f825",
+      "url": "Build/world-data-04.part?v=118745f79fa1e19b",
       "bytes": 20971520,
-      "sha256": "d980db8d4d99f82598b0505de70fd1ac647ffb00f91da511bb929628d9e1c9fe"
+      "sha256": "118745f79fa1e19b6af883d3f381b00e041f59a80f070913dad9e0f20fadff0c"
     },
     {
-      "url": "Build/world-data-05.part?v=17054d6a8479924f",
+      "url": "Build/world-data-05.part?v=4c84b63401805f49",
       "bytes": 20971520,
-      "sha256": "17054d6a8479924fdf6b6c7b7f0757863e0b4171aa5ff0cad4be35879e1b2117"
+      "sha256": "4c84b63401805f4923162a6532542a23921d8e985482c9ca00903455a0bb88d6"
     },
     {
-      "url": "Build/world-data-06.part?v=ec5e7fa87b9fb202",
-      "bytes": 10949089,
-      "sha256": "ec5e7fa87b9fb202b20e800dba84939bd61614d4cda75827ff7f200a3dc3af0e"
+      "url": "Build/world-data-06.part?v=94fd149843a486a0",
+      "bytes": 20971520,
+      "sha256": "94fd149843a486a0b7e8436b0e037995474fbbadfe4c7a92c83a94c783dbcc31"
+    },
+    {
+      "url": "Build/world-data-07.part?v=81d97e6fa49caa2a",
+      "bytes": 20971520,
+      "sha256": "81d97e6fa49caa2a32ff004f540ceac4a855526f5876d94e5a7252962df03c1c"
+    },
+    {
+      "url": "Build/world-data-08.part?v=e90ed8eda4bf9728",
+      "bytes": 20971520,
+      "sha256": "e90ed8eda4bf97281e5641a9d655aeec99944583929038eafe1fe700b5d53c20"
+    },
+    {
+      "url": "Build/world-data-09.part?v=3df1bf247874b58e",
+      "bytes": 20971520,
+      "sha256": "3df1bf247874b58e09644646262bf03c709d0361cf4e04f6f7e1efae9986b9b7"
+    },
+    {
+      "url": "Build/world-data-10.part?v=5ffb4bf91ee94371",
+      "bytes": 18328081,
+      "sha256": "5ffb4bf91ee943714ed510221794636eaf3322610635c3f2ef506f69f2dbbc53"
     }
   ],
-  "frameworkUrl": "Build/WebBeta.framework.js.unityweb?v=ad4d79dffadcd6b7",
-  "codeUrl": "Build/WebBeta.wasm.unityweb?v=61599b77db584d24",
+  "frameworkUrl": "Build/WebBeta.framework.js.unityweb?v=62391e44f4d0a631",
+  "codeUrl": "Build/WebBeta.wasm.unityweb?v=e62e635c142e3c75",
   "streamingAssetsUrl": "StreamingAssets",
   "companyName": "Stackadoo",
   "productName": "Stackadoo Browser Beta",
-  "productVersion": "2026.11.30-phone-menus1",
+  "productVersion": "2026.11.26-phone-sideways1",
   "autoSyncPersistentDataPath": true,
-  "buildVersion": "2026.11.30-phone-menus1",
-  "unityCommit": "06b8d03",
-  "sourceManifestSha256": "dd4dae808959943760f12bbf37a612a02a406be32d9e49752477102897f1c68c"
+  "buildVersion": "2026.11.26-phone-sideways1",
+  "unityCommit": "e629c3d",
+  "sourceManifestSha256": "9a5d3b8361490e66b928d8dec90723dd81d9b976492fea7cb55b64024ad8e0d2"
 }
