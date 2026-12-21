@@ -42,3 +42,5 @@
 /* Keep site navigation available without a permanent strip below gameplay. */
 .playing #website-controls {left:auto;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));width:44px;height:44px;min-height:44px;padding:0;font-size:22px;border-radius:50%;}
 .playing #website-controls[aria-expanded="true"] {width:auto;padding:8px 14px;font-size:14px;border-radius:20px;}
+/* Hide external website / classic-game links inside the Android TWA (Google Play Families Policy). */
+html.in-app .playing .game-tools [data-web-only] {display:none !important;}
