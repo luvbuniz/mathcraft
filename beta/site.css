@@ -14,3 +14,4 @@
 #trailer-fullscreen{font:inherit;text-decoration:underline;color:#186b47;background:transparent;border:0;min-height:44px;padding:8px 16px;cursor:pointer}
 #trailer-fullscreen-status{display:block}
 #adventure-trailer:fullscreen{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;border-radius:0;object-fit:contain;background:#000}
+.full-footer .footer-social{width:100%;display:flex;justify-content:center;gap:18px}.full-footer .footer-social a{display:inline-flex;color:#186b47;padding:6px;border-radius:50%}.full-footer .footer-social a:hover,.full-footer .footer-social a:focus-visible{color:#0d4f2f;background:#e1f2d8}.full-footer .footer-social svg{display:block;width:24px;height:24px}
