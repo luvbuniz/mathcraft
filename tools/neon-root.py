@@ -7,7 +7,7 @@ The root copies are generated; edit beta/*.html, not the root copies.
 What it does to each copied page:
   * robots noindex,nofollow -> index,follow, plus a canonical URL and the root favicon / apple-touch icon
   * CSS, JS and assets/ stay in beta/ (one copy of every file): their URLs get a /beta/ prefix
-  * "Play" links go to the new game at /beta/play.html (it stays under the /beta/ service worker,
+  * "Play" links go to the new game at /game/ (it has its own service worker,
     away from the old game's /sw.js)
   * index.html also keeps the old home page's hand-off of ?unlocked=1 / ?code= to the old game (Stripe return)
 Pages NOT copied (kept as they are on purpose): play.html (old game, Android app start URL), support.html,
@@ -26,7 +26,7 @@ def rel(v):
 def fix_attr(m):
     name, v = m.group(1), m.group(2)
     if not rel(v): return m.group(0)
-    if re.match(r'^play\.html(?:[?#]|$)', v): v = '/beta/' + v
+    if re.match(r'^play\.html(?:[?#]|$)', v): v = '/game/' + v[len('play.html'):]
     elif v.startswith('assets/') or re.search(r'\.(?:css|js|png|jpe?g|svg|webp|mp4|json)(?:[?#]|$)', v): v = '/beta/' + v
     return '%s="%s"' % (name, v)
 
