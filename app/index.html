@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#87CEEB">
 <title>Stackadoo</title>
 <!-- /app/ = where the Android app (com.stackadoo.twa, Trusted Web Activity) starts, from version 1.0.42.
-     It opens the new game at /beta/play.html. Changing the forward below (for example back to /play.html,
+     It opens the new game at /game/ (until Dec 2026: /beta/play.html). Changing the forward below (for example back to /play.html,
      the classic game) changes what the app opens without a new Play release.
      Before it forwards it asks the site-wide /sw.js (the classic game's worker, scope /) to update, so a phone
      that still runs a copy from before Nov 24, 2026 gets the one that leaves the new game alone (no 3-second
@@ -27,13 +27,13 @@ a.quiet{color:#173b4e;font-size:17px}
 <h1>Stackadoo</h1>
 <p id="msg">Opening the game…</p>
 <p id="offline" hidden>You’re offline. The new game needs the internet. You can still play the classic game.</p>
-<a id="go" class="button" href="/beta/play.html?source=twa">Play</a>
+<a id="go" class="button" href="/game/?source=twa">Play</a>
 <a id="classic" class="quiet" href="/play.html" hidden>Play the classic game</a>
 </main>
 <script>
 (function () {
   'use strict';
-  var target = '/beta/play.html', params;
+  var target = '/game/', params;
   try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
   var fromApp = (document.referrer || '').indexOf('android-app://') === 0 || (params && params.get('source') === 'twa');
   try { if (fromApp) sessionStorage.setItem('stackadoo.inApp', '1'); } catch (e) {}

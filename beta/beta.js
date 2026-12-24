@@ -3,7 +3,8 @@
   const $ = id => document.getElementById(id), core = window.StackadooTransfer;
   let releaseWorld = () => {};
   let source = null, instance = null, starting = false, importing = false, localSource = false, pendingOriginal = null, lookupVersion = 0, findAfterSignIn = false;
-  const BETA_JS = 'trim13g';   // bump with the ?v= in play.html; printed in the console so testers can tell what is live
+  const CH = window.StackadooChannel;   // /game/ (families) or /beta/ (test version): see channel.js
+  const BETA_JS = 'swap1';   // bump with the ?v= in play.html; printed in the console so testers can tell what is live
   const say = text => { $('status').textContent = text; };
   // cache6 (Pip dojo9: one reload in ~17 sat at 70% 'Opening the game…' for 2.5+ min with the console silent after
   // Unity's cached-code lines): every loading step is logged with its time, every device-storage read has a time
@@ -50,19 +51,19 @@
   }
   const loadTitle = text => { if (!$('load-retry')) $('load-title').textContent = text; };
   // A phone that still runs the classic game's site-wide /sw.js from before Nov 24, 2026 controls this page on its
-  // first visit and would copy the world download into its own cache. The tiny /beta/ worker (registered below) takes
+  // first visit and would copy the world download into its own cache. This folder's own tiny worker (registered below) takes
   // over as soon as it activates; wait for that, briefly, before downloading.
   async function betaWorkerInCharge() {
     try {
       const sw = navigator.serviceWorker, now = sw && sw.controller;
-      if (!now || new URL(now.scriptURL).pathname.startsWith('/beta/')) return;
-      stage('page controlled by ' + new URL(now.scriptURL).pathname + '; waiting for the /beta/ worker');
+      if (!now || new URL(now.scriptURL).pathname.startsWith(CH.base)) return;
+      stage('page controlled by ' + new URL(now.scriptURL).pathname + '; waiting for the ' + CH.base + ' worker');
       await limit(new Promise(done => sw.addEventListener('controllerchange', done, {once: true})), 'beta worker', 1000);
-      stage('the /beta/ worker is in charge');
-    } catch (e) { stage('continuing without the /beta/ worker (' + ((e && e.message) || e) + ')'); }
+      stage('the ' + CH.base + ' worker is in charge');
+    } catch (e) { stage('continuing without the ' + CH.base + ' worker (' + ((e && e.message) || e) + ')'); }
   }
   const limit = (promise, what, ms = LIMIT) => { let timer; return Promise.race([promise, new Promise((_, fail) => { timer = setTimeout(() => fail(Error('stalled: ' + what)), ms); })]).finally(() => clearTimeout(timer)); };
-  const RETRY_KEY = 'stackadoo.beta.retryFromNetwork';
+  const RETRY_KEY = CH.key('retryFromNetwork');
   let fromNetwork = false; try { fromNetwork = !!sessionStorage.getItem(RETRY_KEY); sessionStorage.removeItem(RETRY_KEY); } catch {}
   function offerRetry(why) {
     if (loadDone || $('load-retry')) return;
@@ -89,18 +90,36 @@
   async function openGameStore(version) {
     try {
       if (!window.caches || !version) return null;
-      const name = 'stackadoo-beta-' + version, keys = await limit(caches.keys(), 'cache list');
-      const old = keys.filter(k => k.startsWith('stackadoo-beta-') && k !== name);
+      const name = CH.cache + version, keys = await limit(caches.keys(), 'cache list');
+      const old = keys.filter(k => k.startsWith(CH.cache) && k !== name);
       await limit(Promise.all(old.map(k => caches.delete(k))), 'old cache delete');
-      let seen = null; try { seen = localStorage.getItem('stackadoo.beta.cachedBuild'); } catch {}
+      let seen = null; try { seen = localStorage.getItem(CH.key('cachedBuild')); } catch {}
       if (fromNetwork || (seen && seen !== version) || (!seen && old.length)) {   // also after a stalled load: fetch Unity's code fresh   // a new build: Unity's cached code files belong to the old one
         await limit(Promise.all(keys.filter(k => k.startsWith('UnityCache')).map(k => caches.delete(k))), 'unity cache delete');
         await limit(new Promise(done => { try { const r = indexedDB.deleteDatabase('UnityCache'); r.onsuccess = r.onerror = r.onblocked = done; } catch { done(); } }), 'unity db delete', 8000).catch(() => {});
       }
-      try { localStorage.setItem('stackadoo.beta.cachedBuild', version); } catch {}
+      try { localStorage.setItem(CH.key('cachedBuild'), version); } catch {}
       try { navigator.storage?.persist?.(); } catch {}
-      return {cache: await limit(caches.open(name), 'cache open'), hit: false};
+      const cache = await limit(caches.open(name), 'cache open');
+      if (!CH.test) await bringDownload(cache, version, keys);
+      return {cache, hit: false};
     } catch (e) { stage('device storage unavailable (' + (e.message || e) + '), using the network'); return null; }
+  }
+  // /game/ only: until Dec 2026 this game was at /beta/. Reuse that download instead of fetching ~95 MB again, then free
+  // its space (unless this device tests the /beta/ version, which looks after its own copy).
+  async function bringDownload(cache, version, keys) {
+    const from = 'stackadoo-beta-' + version;
+    try {
+      if (!fromNetwork && keys.includes(from) && !(await cache.match(WORLD_SIZE))) {
+        const old = await caches.open(from), size = await old.match('/beta/' + WORLD_SIZE), world = size && await old.match('/beta/' + WORLD);
+        if (world) {
+          stage('bringing the saved download from /beta/'); const alive = setInterval(moved, 2000);
+          try { await limit(cache.put(WORLD, world), 'download move', 60000); await cache.put(WORLD_SIZE, size); stage('saved download brought over'); }
+          finally { clearInterval(alive); }
+        }
+      }
+    } catch (e) { stage('could not reuse the /beta/ download (' + ((e && e.message) || e) + ')'); try { await cache.delete(WORLD_SIZE); await cache.delete(WORLD); } catch {} }
+    if (!CH.isTester()) for (const k of keys) if (k.startsWith('stackadoo-beta-')) await caches.delete(k).catch(() => {});
   }
   // The world file (about 226 MB packed, 258 MB unpacked) is kept on the device already unpacked, as one disk-backed
   // entry. A later visit hands it to Unity as it is: Unity reads it once into a single buffer of the right size, with
@@ -198,7 +217,7 @@
       const fromDevice = source.packed ? source.arrayBuffer() : worldBuffer(source);
       return fromDevice.catch(e => {   // the saved copy could not be read in time: forget it and use the network
         stage('world read failed (' + (e.message || e) + '); downloading it instead');
-        try { localStorage.removeItem('stackadoo.beta.cachedBuild'); caches.keys().then(keys => keys.filter(k => k.startsWith('stackadoo-beta-')).forEach(k => caches.delete(k))); } catch {}
+        try { localStorage.removeItem(CH.key('cachedBuild')); caches.keys().then(keys => keys.filter(k => k.startsWith(CH.cache)).forEach(k => caches.delete(k))); } catch {}
         return downloadWorld(parts, null, (done) => { moved(); $('load-message').textContent = 'Downloading the world: ' + Math.round(done/1048576) + ' MB'; }, false).then(b => b.arrayBuffer());
       }).then(buffer => { stage('world handed to Unity'); return buffer; }).then(buffer => ({ok:true, status:200, statusText:'OK', url:WORLD_URL, type:'basic', redirected:false, body:null, bodyUsed:false,
         // Unity's reader sets aside a buffer as big as Content-Length before it looks at the body; with no body it uses
@@ -348,6 +367,7 @@
     $('cloud-list').replaceChildren(); $('cloud-confirm').hidden = true; cloudSay(''); cloudSignedIn(); $('cloud-dialog').showModal();
   }
   async function cloudBackup() {
+    if (CH.test && CH.ask) { cloudSay('Backups are off in the test version, so your real backup stays safe.'); return; }
     cloudBusy(true); $('cloud-list').replaceChildren();
     try {
       const user = signedInUser(); await gameReady(5000);
@@ -561,6 +581,9 @@
     starting = true; $('skip').disabled = $('import').disabled = true;
     try {
       if (!instance) {
+        // Saves from when this game was at /beta/. If they are there but can't be copied, stop: never open an empty game over them.
+        try { const got = await limit(CH.bringSaves(), 'save copy'); stage('saves: ' + (typeof got === 'number' ? got + ' files brought from /beta/' : got)); }
+        catch (e) { stage('save copy failed: ' + ((e && e.message) || e)); throw Error('Your saved game is safe, but we couldn\u2019t open it yet. Please tap Play Stackadoo to try again.'); }
         unityFrom = .1;   // where the bar is when Unity's own loader takes over (no world parts: early)
         const response = await fetch('game-config.json', {cache:'no-store'});
         if (!response.ok) throw Error('The browser game is not available yet. Please try again later.');
@@ -682,10 +705,18 @@
   $('retry-transfer').onclick=()=>{if(importing)return; closeWebsiteControls(); document.body.classList.remove('playing'); $('setup').hidden=false;$('game').hidden=true;$('check-local').focus();};
   $('dismiss-transfer').onclick=()=>{document.querySelector('.transfer-notice').hidden=true;};
   $('game-help').onclick=()=>$('game-help-dialog').showModal();
-  document.querySelector('#auth-account a[href="play.html?start=1"]').onclick=event=>{event.preventDefault();$('signin-dialog').close();start(null);};
+  document.querySelector('#auth-account a.button.cream').onclick=event=>{event.preventDefault();$('signin-dialog').close();start(null);};
   $('auth-find-players').onclick=event=>{event.preventDefault();openFinder();};
   const entry=new URLSearchParams(location.search);
-  if(entry.has('account')) openFinder();
-  else if(entry.has('transfer')) $('check-local').click();
-  else start(null);
+  function begin() {
+    if(entry.has('account')) openFinder();
+    else if(entry.has('transfer')) $('check-local').click();
+    else start(null);
+  }
+  // Old bookmarks and links still come to /beta/. Send families to the real game; a grown-up can choose to test.
+  if (CH.ask && !CH.isTester()) {
+    $('test-real').href = '/game/' + location.search;
+    $('setup').hidden = true; $('test-gate').hidden = false;
+    const stop = holdButton($('test-hold'), () => { stop(); CH.setTester(); $('test-gate').hidden = true; $('setup').hidden = false; begin(); });
+  } else begin();
 })();
