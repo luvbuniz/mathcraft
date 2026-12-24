@@ -4,7 +4,7 @@
   let releaseWorld = () => {};
   let source = null, instance = null, starting = false, importing = false, localSource = false, pendingOriginal = null, lookupVersion = 0, findAfterSignIn = false;
   const CH = window.StackadooChannel;   // /game/ (families) or /beta/ (test version): see channel.js
-  const BETA_JS = 'swap1';   // bump with the ?v= in play.html; printed in the console so testers can tell what is live
+  const BETA_JS = 'qa1044';   // bump with the ?v= in play.html; printed in the console so testers can tell what is live
   const say = text => { $('status').textContent = text; };
   // cache6 (Pip dojo9: one reload in ~17 sat at 70% 'Opening the game…' for 2.5+ min with the console silent after
   // Unity's cached-code lines): every loading step is logged with its time, every device-storage read has a time
@@ -481,7 +481,7 @@
         const row = document.createElement('label'), box = document.createElement('input'), text = document.createElement('span');
         box.type = 'checkbox'; box.value = p.name; box.checked = false;
         text.textContent = p.name;
-        if (p.nameTaken) { const note = document.createElement('small'); note.textContent = ' \u2014 a player here has this name, so it will be added as \u201C' + p.newName + '\u201D'; text.append(note); }
+        if (p.nameTaken) { const note = document.createElement('small'); note.textContent = '. A player here has this name, so it will be added as \u201C' + p.newName + '\u201D'; text.append(note); }
         row.append(box, text); $('old-game-list').append(row);
         box.onchange = update; return {box, p};
       });
@@ -517,8 +517,8 @@
       $('old-game-later').onclick = $('old-game-skip').onclick = () => finish(null);
       $('old-game-bring').onclick = () => bring(boxes.filter(x => x.box.checked));
       $('old-game-all').onclick = () => bring(boxes);
-      dlg.oncancel = e => e.preventDefault();   // Esc doesn't dismiss it: Not now is a choice
-      dlg.onclose = () => { if (!done) { stopHold(); dlg.showModal(); } };   // nor does a tap outside it (dialogs.js closes on backdrop taps)
+      dlg.oncancel = e => { e.preventDefault(); finish(null); };
+      dlg.onclose = () => { if (!done) finish(null); };
       if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
       if ($('signin-dialog').open) $('signin-dialog').close();   // the parent just signed in there; this one is the next step
       update(); dlg.showModal(); $('old-game-hold').focus();
@@ -558,7 +558,14 @@
     } catch (e) { console.warn('[Stackadoo old game] auto import stopped', e?.code || e); }
     finally { autoBusy = false; }
   }
-  window.StackadooBeta = {cloudResult(kind, json) { const done = waiting[kind]; delete waiting[kind]; if (done) done(JSON.parse(json)); },
+  window.StackadooBeta = {
+    askLeave,
+    cardOpen(open) {
+      unityBackReady = true;
+      $('website-controls').hidden = open;
+      if (open) closeWebsiteControls();
+    },
+    cloudResult(kind, json) { const done = waiting[kind]; delete waiting[kind]; if (done) done(JSON.parse(json)); },
   transferResult(json) {
     importing = false; const result = JSON.parse(json);
     if (waiting.transfer) { const done = waiting.transfer; delete waiting.transfer; pendingOriginal = null; done(result); return; }
@@ -707,6 +714,75 @@
   $('game-help').onclick=()=>$('game-help-dialog').showModal();
   document.querySelector('#auth-account a.button.cream').onclick=event=>{event.preventDefault();$('signin-dialog').close();start(null);};
   $('auth-find-players').onclick=event=>{event.preventDefault();openFinder();};
+  // A reload keeps the current history entry. Never stack guards or copy an
+  // email sign-in code (auth-ui.js has already removed it from the address).
+  const leave = $('leave-dialog');
+  let leaving = false, unityBackReady = false;
+  function armBack() {
+    if (!history.state?.stackadooPlay) history.pushState({stackadooPlay:true}, '');
+  }
+  function askLeave() {
+    if (leaving || document.querySelector('dialog[open]')) return;
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    leave.showModal();
+    $('keep-playing').focus();
+  }
+  function handleBack() {
+    if (leaving) return;
+    const dialog = document.activeElement?.closest('dialog[open]') || document.querySelector('dialog[open]');
+    if (dialog) {
+      if (dialog.id === 'old-game-dialog') $('old-game-later').click();
+      else if (dialog.id === 'cloud-dialog' && !$('cloud-confirm').hidden) $('cloud-no').click();
+      else if (dialog.id === 'grownup-gate-dialog') $('grownup-gate-cancel').click();
+      else dialog.close();
+      return;
+    }
+    if (!$('website-tools').hidden) { closeWebsiteControls(); return; }
+    if (instance && !$('setup').hidden) { start(null); return; }
+    if (instance && unityBackReady) {
+      instance.SendMessage('Stackadoo web transfer', 'PageBack', '');
+      return;
+    }
+    askLeave();
+  }
+  $('keep-playing').onclick = () => leave.close();
+  $('leave-game').onclick = () => {
+    leaving = true;
+    leave.close();
+    // Skip both the guard and the game. A fresh TWA has no previous document.
+    if (history.length > 2) history.go(-2);
+    else {
+      // If this tab cannot be closed, remove the guard before replacing
+      // the game so Back from the website does not reopen it.
+      window.close();
+      history.back();
+      setTimeout(() => location.replace('index.html'), 300);
+    }
+  };
+  $('cloud-dialog').addEventListener('close', () => {
+    if (!$('cloud-confirm').hidden) $('cloud-no').click();
+  });
+  window.addEventListener('popstate', () => {
+    if (leaving || history.state?.stackadooPlay) return;
+    armBack();
+    handleBack();
+  });
+  window.addEventListener('pageshow', () => { leaving = false; armBack(); });
+  // Chrome can skip a history entry created before the first user gesture.
+  // CloseWatcher also catches system Back in that case. Native dialogs have
+  // their own close watchers, so leave their cancel/close events in charge.
+  function watchBack() {
+    if (!IN_APP || !window.CloseWatcher || leaving) return;
+    const watcher = new CloseWatcher();
+    watcher.onclose = () => {
+      if (leaving) return;
+      watchBack();
+      if (!document.querySelector('dialog[open]')) handleBack();
+    };
+  }
+  armBack();
+  watchBack();
+
   const entry=new URLSearchParams(location.search);
   function begin() {
     if(entry.has('account')) openFinder();

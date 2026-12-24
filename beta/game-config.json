@@ -1,70 +1,70 @@
 {
-  "loaderUrl": "Build/WebBeta.loader.js?v=681b4d32f1566e57",
+  "loaderUrl": "Build/WebBeta.loader.js?v=e4a61d5c2bfeddc0",
   "dataParts": [
     {
-      "url": "Build/world-data-00.part?v=2cae99aab86e6627",
+      "url": "Build/world-data-00.part?v=ead99734ff399742",
       "bytes": 20971520,
-      "sha256": "2cae99aab86e6627657570f2bbce766323b72b702c9cec09f767c9c97ddb7777"
+      "sha256": "ead99734ff399742e5198ab656d206e08455d30ca8bf216f35c8d78e999014c4"
     },
     {
-      "url": "Build/world-data-01.part?v=9d40359e55b46328",
+      "url": "Build/world-data-01.part?v=2a89b3abf9555505",
       "bytes": 20971520,
-      "sha256": "9d40359e55b463285ed3ad89c18d54026c5cd8f619e916d04bc0d037d84e4450"
+      "sha256": "2a89b3abf9555505aaef816136f644be3bfd792127862fda5ad221f82031ffb6"
     },
     {
-      "url": "Build/world-data-02.part?v=84408f99406fa311",
+      "url": "Build/world-data-02.part?v=4100c31f1441fde7",
       "bytes": 20971520,
-      "sha256": "84408f99406fa311e720cf2be0aa4c80fed5f23fbc739663394d251884501444"
+      "sha256": "4100c31f1441fde7161769adb65e2c2f76edae18b0a947995585d49db6232e10"
     },
     {
-      "url": "Build/world-data-03.part?v=f4f131b0915d3a24",
+      "url": "Build/world-data-03.part?v=7a8a583c53c70892",
       "bytes": 20971520,
-      "sha256": "f4f131b0915d3a24b2735c510273319595838d8b5b2b63893c27c11939366704"
+      "sha256": "7a8a583c53c708922d4c2739f4b4c23fc332c62b80df6fd4ffda7416a4cc658d"
     },
     {
-      "url": "Build/world-data-04.part?v=3f7512261c616f64",
-      "bytes": 10577253,
-      "sha256": "3f7512261c616f64b2abb1cbd93108c9d1ddcdd4736b05b58461d6c51b3ed422"
+      "url": "Build/world-data-04.part?v=e620825dab16c30e",
+      "bytes": 10546228,
+      "sha256": "e620825dab16c30e713535ad94589d4c7a849082acb67ce9dd53e0a3b1dbf38b"
     }
   ],
-  "frameworkUrl": "Build/WebBeta.framework.js.unityweb?v=a4e5bc091316f06b",
-  "codeUrl": "Build/WebBeta.wasm.unityweb?v=5dec15ab9a81eb48",
+  "frameworkUrl": "Build/WebBeta.framework.js.unityweb?v=08dfc39cd714f56a",
+  "codeUrl": "Build/WebBeta.wasm.unityweb?v=f043e4585f02ffcc",
   "streamingAssetsUrl": "StreamingAssets",
   "companyName": "Stackadoo",
   "productName": "Stackadoo Browser Beta",
-  "productVersion": "2026.12.23-beta-step2-cac8ac1c",
+  "productVersion": "2026.12.24-qa1044-3ac9552d",
   "autoSyncPersistentDataPath": true,
-  "buildVersion": "2026.12.23-beta-step2-cac8ac1c",
-  "unityCommit": "cac8ac1c",
-  "sourceManifestSha256": "7b71e1bf00d270e260aa7528477f3d92704e98e7aba5875889acd07976461e02",
+  "buildVersion": "2026.12.24-qa1044-3ac9552d",
+  "unityCommit": "3ac9552d",
+  "sourceManifestSha256": "695ab86e1ee604197c06da13128950f1571f2c9b0103d7874328117f1d4c82dd",
   "etc2": {
     "dataParts": [
       {
-        "url": "Build/etc2/world-data-00.part?v=01acb6b454cfe543",
+        "url": "Build/etc2/world-data-00.part?v=0149006310302255",
         "bytes": 20971520,
-        "sha256": "01acb6b454cfe5435bd3054cd65be0c4f618a79d0d3fd2dfba7f86a9e88ea165"
+        "sha256": "014900631030225517e38a845410e75c262169cac5f327d97735e5d458a5b3b9"
       },
       {
-        "url": "Build/etc2/world-data-01.part?v=6f93afb337d336e8",
+        "url": "Build/etc2/world-data-01.part?v=e5f14fa6fab3aa68",
         "bytes": 20971520,
-        "sha256": "6f93afb337d336e8396e222590d9350e44793e807e9e7a8b209cb0cd0c43e343"
+        "sha256": "e5f14fa6fab3aa683078054b6cc580c169ee8b1f5bf80c1f784641a32737dffb"
       },
       {
-        "url": "Build/etc2/world-data-02.part?v=9735549a1e92384d",
+        "url": "Build/etc2/world-data-02.part?v=cee6e64483096a84",
         "bytes": 20971520,
-        "sha256": "9735549a1e92384dd2965e655bdb58a4a00107eb38a8594e1ea3a571f6a73f19"
+        "sha256": "cee6e64483096a840b39110e192ba9d87fb9185e97d3cef295d7866dde3e60ee"
       },
       {
-        "url": "Build/etc2/world-data-03.part?v=395b7910d9d1889a",
+        "url": "Build/etc2/world-data-03.part?v=6626bf20a6247724",
         "bytes": 20971520,
-        "sha256": "395b7910d9d1889ab95f8d944c60e2add64fdad53da0ee9480e1209c444f1a05"
+        "sha256": "6626bf20a6247724552794263358a6a9e9be78c4a20fc031655af78c67600d1f"
       },
       {
-        "url": "Build/etc2/world-data-04.part?v=fb3ee9d571fbb517",
-        "bytes": 18612761,
-        "sha256": "fb3ee9d571fbb517305bfb0efd37daac778f1e6836e217353f0e53b653e3ba34"
+        "url": "Build/etc2/world-data-04.part?v=7e9083f3665ef71b",
+        "bytes": 18591790,
+        "sha256": "7e9083f3665ef71bd835cd922d8e0d4fdce74d7c0eeed77d809e3c9d30f66ef8"
       }
     ],
-    "sourceManifestSha256": "e2003c7de36087fca3e63215400be30d85c0fd50a198ad544a42ccbeccc447e4"
+    "sourceManifestSha256": "9e8886934e17e03baf0f9658323a7c97c445e89248eb146470d4c7861882f09b"
   }
 }
