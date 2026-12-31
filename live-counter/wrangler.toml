@@ -1,0 +1,24 @@
+# Stackadoo live player counter (Cloudflare Workers Free plan).
+# Separate from the site itself: the site stays on GitHub Pages.
+name = "stackadoo-live-counter"
+main = "src/index.js"
+compatibility_date = "2026-06-17"
+workers_dev = true
+
+# Do not log requests (logs could include IP addresses).
+[observability]
+enabled = false
+
+[[durable_objects.bindings]]
+name = "LIVE"
+class_name = "LiveCounter"
+
+# SQLite-backed Durable Objects are the only kind available on the Workers Free plan.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LiveCounter"]
+
+# Optional: serve it on the site's own domain instead of workers.dev.
+# [[routes]]
+# pattern = "stackadoo.com/api/live/*"
+# zone_name = "stackadoo.com"
