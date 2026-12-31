@@ -1,0 +1,22 @@
+# Stackadoo anonymous usage totals (Cloudflare Workers Free plan). Separate from the site and from live-counter.
+name = "stackadoo-usage-counter"
+main = "src/index.js"
+compatibility_date = "2026-06-17"
+workers_dev = false
+account_id = "f8eff75e1c4f89b522861e34d17c49f9"
+
+# Do not log requests (logs could include IP addresses).
+[observability]
+enabled = false
+
+[[durable_objects.bindings]]
+name = "USAGE"
+class_name = "UsageCounter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["UsageCounter"]
+
+[[routes]]
+pattern = "stackadoo.com/api/events/*"
+zone_name = "stackadoo.com"
