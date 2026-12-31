@@ -91,7 +91,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
 <header>
   <div class="wrap">
     <a class="brand" href="index.html"><img src="icon.svg" alt=""> Stackadoo</a>
-    <a class="btn" href="play.html">▶ Play</a>
+    <a class="btn" href="/game/?start=1">▶ Play</a>
   </div>
 </header>
 
@@ -99,7 +99,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
   <div class="wrap">
     <h1>Support &amp; Policies</h1>
     <p>We&rsquo;re a tiny family studio. If something&rsquo;s wrong, tell us — we&rsquo;ll fix it.</p>
-    <p class="updated">Last updated: June 15, 2026</p>
+    <p class="updated">Last updated: December 31, 2026</p>
   </div>
 </div>
 
@@ -110,19 +110,19 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
     <h2>📬 Get help</h2>
     <p>Questions, a refund from an earlier purchase, a bug, or just an idea from your kid? Email us and a real person (a parent, like you) will reply — usually within a day or two.</p>
     <a class="email" href="mailto:support@stackadoo.com">support@stackadoo.com</a>
-    <p style="margin-top:12px;font-size:14px;color:#5d7280">Signed in to sync? You can <a href="delete-account.html">delete your account &amp; data</a> any time.</p>
+    <p style="margin-top:12px;font-size:14px;color:#5d7280">Have a parent account? You can <a href="delete-account.html">delete your account &amp; data</a> any time.</p>
   </div>
 
   <!-- FAQ -->
   <section id="faq">
     <h2 class="sec">Frequently asked</h2>
-    <details open><summary>Do I need to download anything?</summary><p>No. Stackadoo runs right in your browser. On a tablet or phone you can &ldquo;Add to Home Screen&rdquo; for an app-like icon that even works offline.</p><p id="installWrap" style="display:none"><button id="installBtn" style="font-family:var(--display);font-weight:600;font-size:16px;color:#fff;background:var(--green);border:none;border-radius:12px;padding:11px 18px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)">📲 Install Stackadoo as an app</button></p></details>
-    <details><summary>Is it really safe for kids?</summary><p>Yes. There&rsquo;s no advertising, no chat, no contact with strangers, and no purchasable in-game currency. During closed testing there are no payments at all.</p></details>
-    <details><summary>What ages is it for?</summary><p>It&rsquo;s tuned for grades 2&ndash;5 (roughly ages 7&ndash;11), with difficulty that adapts up and down to fit your child.</p></details>
-    <details><summary>Does it cost anything?</summary><p>Not right now. Stackadoo is in closed testing and we&rsquo;ve taken payments off. Math Meadow and Reading Town are free to play &mdash; no account, no unlock, no subscription.</p></details>
+    <details open><summary>Do I need to download anything?</summary><p>No. Stackadoo runs right in your browser, and on Android it&rsquo;s also on Google Play. The game needs the internet to open.</p><p id="installWrap" style="display:none"><button id="installBtn" style="font-family:var(--display);font-weight:600;font-size:16px;color:#fff;background:var(--green);border:none;border-radius:12px;padding:11px 18px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)">📲 Install Stackadoo as an app</button></p></details>
+    <details><summary>Is it really safe for kids?</summary><p>Yes. There&rsquo;s no advertising, no chat, no contact with strangers, and no purchasable in-game currency. There is nothing to buy in the game right now.</p></details>
+    <details><summary>What ages is it for?</summary><p>Kindergarten through grade 5. You pick your child&rsquo;s school grade when you set up their player.</p></details>
+    <details><summary>Does it cost anything?</summary><p>No. Math Meadow and Reading Town are both free to play &mdash; no account, no unlock, no subscription.</p></details>
     <details><summary>Can my child accidentally delete their game?</summary><p>We protect against it two ways. Deleting a saved game always requires typing a randomly shown code, and the 🗑️ delete buttons are <strong>hidden by default for Grades 1&ndash;3</strong>. You can change this any time in the in-game <strong>Grown-ups</strong> page (the &ldquo;Game deletes&rdquo; setting): hide the buttons for everyone, or show them for older kids&mdash;they&rsquo;ll still need the code.</p></details>
-    <details><summary>I paid before closed testing and a world is still locked.</summary><p>Payments are off during closed testing, so worlds should already be open. If something is still locked, tap <strong>☁️ Sign in</strong> with the same grown-up account, or email <a href="mailto:support@stackadoo.com">support@stackadoo.com</a> and we&rsquo;ll sort it right away.</p></details>
-    <details><summary>Can my kids play on more than one device?</summary><p>Yes. Tap <strong>☁️ Sign in</strong> on the home screen (Google or email) and every child&rsquo;s worlds <strong>follow you to any device</strong>. A grown-up signs in; kids stay nicknames &mdash; no child data is collected.</p></details>
+    <details><summary>I bought an unlock in the past and a world is still locked.</summary><p>Both worlds are free now, so they should already be open. If something is still locked, tap <strong>☁️ Sign in</strong> with the same grown-up account, or email <a href="mailto:support@stackadoo.com">support@stackadoo.com</a> and we&rsquo;ll sort it right away.</p></details>
+    <details><summary>Can my kids play on more than one device?</summary><p>Yes. A grown-up can sign in with Google or email, back up a player on one device, and restore that player on another. Backups go to your private account.</p></details>
     <details><summary>How do I get a refund?</summary><p>Just ask within 30 days — see the refund policy below. No hoops.</p></details>
   </section>
 
@@ -130,25 +130,36 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
   <section id="privacy">
     <span class="pill">Privacy Policy</span>
     <h2 class="sec">Your child&rsquo;s privacy comes first</h2>
-    <p class="lead">The short version: <strong>we don&rsquo;t collect personal information from children, and we never sell data. Period.</strong></p>
+    <p class="lead">The short version: <strong>we don&rsquo;t ask children for personal information, we don&rsquo;t show ads, and we never sell data.</strong> We do count anonymous totals so we know the game is working.</p>
 
-    <h3>What we collect</h3>
-    <p>Almost nothing — and never from a child. We do not ask for a child&rsquo;s name, email, age, location, photo, or any other personal detail. A child&rsquo;s nickname and avatar are stored only on your own device. The one optional exception is for grown-ups: if a parent chooses to create an account (see below), we collect that <strong>parent&rsquo;s email address</strong> — never a child&rsquo;s.</p>
+    <h3>What we never ask for</h3>
+    <p>We never ask a child for a real name, email, age, location or photo. When you set up a player you choose a nickname, a school grade and a hero. Please use a made-up nickname.</p>
 
     <h3>Where game progress lives</h3>
-    <p>Your child&rsquo;s saves (houses, blocks, badges, settings) are stored locally on your device using your browser&rsquo;s storage. If you don&rsquo;t sign in, they never leave the device and are never sent to us. Clearing your browser data removes them.</p>
+    <p>Your child&rsquo;s nickname, grade, answers, houses and settings are saved on your own device. If no grown-up signs in, we never receive them. Clearing your browser or app data removes them.</p>
 
-    <h3>Optional grown-up account &amp; cloud sync</h3>
-    <p>Signing in is <strong>optional</strong> and meant for a parent. If you choose to create an account (with Google, or an email and password), we store your <strong>email address</strong> and a copy of your family&rsquo;s game saves, so your worlds can follow you to another device. Children are only ever nicknames under your account &mdash; we never collect a child&rsquo;s email or personal details. Sign-in is handled by Google Firebase Authentication. You can sign out any time, and you can ask us to delete your account and its data at <a href="mailto:support@stackadoo.com">support@stackadoo.com</a>. If you never sign in, nothing leaves your device.</p>
+    <h3>What we count</h3>
+    <p>We count anonymous totals:</p>
+    <ul>
+      <li><strong>How many games are open right now.</strong> While the game is open, it sends us a random number about every 30 seconds. The number is made fresh each time the game opens, is never saved on your device, and is deleted from our counter shortly after the game closes.</li>
+      <li><strong>How many times our web pages are opened, and how fast they load.</strong> We use Cloudflare Web Analytics, which does not use cookies or build a profile of anyone.</li>
+    </ul>
+    <p>These totals don&rsquo;t include a nickname, a grade, an account or a cookie. We don&rsquo;t use them to work out who a child is, and we don&rsquo;t follow anyone to other websites or apps.</p>
 
-    <h3>No tracking, no ads</h3>
-    <p>We don&rsquo;t use advertising, advertising networks, behavioral tracking, or third-party analytics that profile children. There are no third-party ad or social trackers embedded in the game.</p>
+    <h3>Internet addresses</h3>
+    <p>Like every website, the companies that deliver Stackadoo to your device (GitHub and Cloudflare) receive its internet (IP) address so they can send the game to you and keep the service safe. We don&rsquo;t save internet addresses with our totals or use them to identify a child.</p>
+
+    <h3>Optional grown-up account &amp; backup</h3>
+    <p>Signing in is <strong>optional</strong> and meant for a parent. If you create an account (with Google or email), we store your <strong>email address</strong>. If you back up a player, we also store a copy of that player&rsquo;s saved game, including the nickname, grade and learning progress, so you can restore it on another device. Sign-in and backups are handled by Google Firebase. You can sign out any time, and you can <a href="delete-account.html">delete your account and its data</a>.</p>
+
+    <h3>No ads, no profiles</h3>
+    <p>We don&rsquo;t use advertising, advertising networks, social media trackers or behavioral tracking. We don&rsquo;t build a profile of any child, and we don&rsquo;t sell or share data for advertising.</p>
 
     <h3>Payments</h3>
-    <p>Payments are currently off during closed testing. If you bought an unlock earlier, that payment was handled by <a href="https://stripe.com" target="_blank" rel="noopener">Stripe</a>. We never see or store your full card number. Stripe processes payment details under its own <a href="https://stripe.com/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
+    <p>There is nothing to buy in Stackadoo right now. If you bought an unlock earlier, that payment was handled by <a href="https://stripe.com" target="_blank" rel="noopener">Stripe</a>. We never see or store your full card number. Stripe processes payment details under its own <a href="https://stripe.com/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
 
     <h3>Children&rsquo;s privacy (COPPA)</h3>
-    <p>Stackadoo is designed to comply with the U.S. Children&rsquo;s Online Privacy Protection Act (COPPA). We do not collect personal information from children. The only personal information we ever collect is an optional <strong>parent&rsquo;s</strong> email &mdash; and only if a grown-up chooses to create an account &mdash; never from a child. We don&rsquo;t sell or share data. If you believe we have inadvertently received any personal information from a child, email us and we will delete it promptly.</p>
+    <p>Stackadoo is designed to comply with the U.S. Children&rsquo;s Online Privacy Protection Act (COPPA). We don&rsquo;t ask children for personal information, and a child can play everything without an account. Personal information is saved with us only when a grown-up chooses to sign in or back up a player. If you believe we have inadvertently received any personal information from a child, email us and we will delete it promptly.</p>
 
     <h3>Changes</h3>
     <p>If this policy changes, we&rsquo;ll update the date at the top of this page. Questions? <a href="mailto:support@stackadoo.com">support@stackadoo.com</a>.</p>
@@ -162,8 +173,8 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
     <h3>Using Stackadoo</h3>
     <p>Stackadoo is an educational game published by Buni LLC. You may play it for personal, non-commercial, family use. Please don&rsquo;t copy, resell, or redistribute the game or its content.</p>
 
-    <h3>Payments during closed testing</h3>
-    <p>Stackadoo is free to play. We&rsquo;ve taken payments off during closed testing, so there is no unlock to buy. Math Meadow and Reading Town are open. If you purchased earlier, a parent can optionally <strong>sign in</strong> so your worlds sync across devices.</p>
+    <h3>Payments</h3>
+    <p>Stackadoo is free to play, and there is no unlock to buy. Math Meadow and Reading Town are open to everyone.</p>
 
     <h3>Educational disclaimer</h3>
     <p>Stackadoo is a fun supplement to learning, not a replacement for school, a curriculum, or a teacher. We make no guarantee of specific educational outcomes or test results.</p>
@@ -179,7 +190,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
   <section id="refunds">
     <span class="pill">Refund Policy</span>
     <h2 class="sec">Not happy? We&rsquo;ll refund it</h2>
-    <p>If you purchased before closed testing and would like a refund, email <a href="mailto:support@stackadoo.com">support@stackadoo.com</a> within <strong>30 days</strong> of purchase and we&rsquo;ll refund you, no questions asked. Include the email address used at checkout so we can find the payment quickly.</p>
+    <p>If you bought an unlock in the past and would like a refund, email <a href="mailto:support@stackadoo.com">support@stackadoo.com</a> within <strong>30 days</strong> of purchase and we&rsquo;ll refund you, no questions asked. Include the email address used at checkout so we can find the payment quickly.</p>
   </section>
 
 </main>
