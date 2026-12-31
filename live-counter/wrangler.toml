@@ -4,6 +4,7 @@ name = "stackadoo-live-counter"
 main = "src/index.js"
 compatibility_date = "2026-06-17"
 workers_dev = true
+account_id = "f8eff75e1c4f89b522861e34d17c49f9"
 
 # Do not log requests (logs could include IP addresses).
 [observability]
@@ -18,7 +19,7 @@ class_name = "LiveCounter"
 tag = "v1"
 new_sqlite_classes = ["LiveCounter"]
 
-# Optional: serve it on the site's own domain instead of workers.dev.
-# [[routes]]
-# pattern = "stackadoo.com/api/live/*"
-# zone_name = "stackadoo.com"
+# Serve it on the site's own domain. Only /api/live/* goes to this Worker.
+[[routes]]
+pattern = "stackadoo.com/api/live/*"
+zone_name = "stackadoo.com"
