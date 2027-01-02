@@ -1,4 +1,4 @@
-# Stackadoo live player counter (draft, not deployed)
+# Stackadoo live player counter (live on stackadoo.com since Dec 31, 2026)
 
 A tiny Cloudflare Worker plus one SQLite-backed Durable Object that counts how many
 game tabs are open right now. It is aggregate only and stays on the Workers Free plan.

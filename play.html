@@ -14,14 +14,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Stackadoo">
-<meta name="description" content="A 3D world where kids build houses and drive cars by solving math, reading & Spanish — sneaky learning that feels like play. Free to start!">
+<meta name="description" content="A 3D world where kids build houses and drive cars by solving math & reading — sneaky learning that feels like play. Free to start!">
 <link rel="canonical" href="https://stackadoo.com/play.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <!-- Social link previews (Open Graph + Twitter). Uses shots/build.jpg (900×563) as the banner image. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stackadoo">
 <meta property="og:title" content="Stackadoo — Build & drive by doing math!">
-<meta property="og:description" content="Kids build houses and drive cars by solving math, reading & Spanish. Sneaky learning that feels like play — free to start!">
+<meta property="og:description" content="Kids build houses and drive cars by solving math & reading. Sneaky learning that feels like play — free to start!">
 <meta property="og:url" content="https://stackadoo.com/play.html">
 <meta property="og:image" content="https://stackadoo.com/shots/build.jpg">
 <meta property="og:image:width" content="900">
@@ -30,7 +30,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Stackadoo — Build & drive by doing math!">
-<meta name="twitter:description" content="Kids build & drive by solving math, reading & Spanish. Free to start!">
+<meta name="twitter:description" content="Kids build & drive by solving math & reading. Free to start!">
 <meta name="twitter:image" content="https://stackadoo.com/shots/build.jpg">
 <meta name="twitter:site" content="@Stackadoo">
 <!-- Structured data (JSON-LD) — the playable game itself -->
@@ -41,7 +41,7 @@
   "name": "Stackadoo",
   "url": "https://stackadoo.com/play.html",
   "image": "https://stackadoo.com/shots/build.jpg",
-  "description": "A 3D world where kids build houses and drive cars by solving math, reading and Spanish. Sneaky learning that feels like play. Free to start.",
+  "description": "A 3D world where kids build houses and drive cars by solving math and reading. Sneaky learning that feels like play. Free to start.",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Web browser",
   "gamePlatform": "Web",
@@ -1248,12 +1248,6 @@
         </button>
       </div>
 
-      <div class="panel" id="comingSoonPanel">
-        <h2 class="panelTitle">🔜 Coming soon</h2>
-        <div id="comingSoonRow" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(92px,1fr)); gap:8px"></div>
-        <p class="muted" style="margin-top:8px; font-size:12.5px">A whole 🔬 Science Park on the way — build bridges in the 🤠 Country Western, explore the 🌴 Costa Rica rainforest &amp; blast off to a 🚀 Space Station!</p>
-      </div>
-
       <button id="grownupBtn" class="btn btn-ghost btn-block">
         <svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
         For Grown-Ups — learning progress
@@ -1283,7 +1277,6 @@
         <div class="choiceGrid grades" id="worldRow">
           <button class="choice selected" data-world="meadow" data-desc="Solve math problems"><b>🌳 Math Meadow</b><small>Solve math problems</small></button>
           <button class="choice" data-world="city" data-desc="Reading &amp; grammar"><b>🏘️ Reading Town</b><small>Reading &amp; grammar</small></button>
-          <button class="choice" data-world="beach" data-desc="Beginner Spanish"><b>🏖️ Spanish Beach</b><small>Beginner Spanish • 🔜 Coming soon</small></button>
           <button class="choice" data-world="west" data-desc="Build a frontier town"><b>🤠 Country Western</b><small>Build a frontier town</small></button>
         </div>
         <small style="display:block;color:#8a7444;margin-top:6px">You can hop between worlds in‑game through the 🌀 portal.</small>
@@ -1902,7 +1895,6 @@
       <div class="unlockPerk">🏘️ <b>Reading Town</b> — reading &amp; spelling <span style="color:#2f8a52; font-weight:700">• Open now!</span></div>
       <div class="unlockPerk">🌟 <b>Early access</b> — new worlds &amp; features before everyone else</div>
       <div class="unlockPerk">♾️ <b>All future updates, free for life</b> — buy once, never again</div>
-      <div class="unlockPerk">🏖️ Spanish Beach &amp; more <span style="color:#b5832a; font-weight:700">• Coming soon (included free)</span></div>
     </div>
     <div id="unlockUrgency" style="display:none; margin:0 0 10px; background:#FFF3D6; border:1px solid #f0d9a6; color:#8a5c1e; font-weight:700; font-size:13px; border-radius:12px; padding:9px 12px"></div>
     <button id="unlockBuyBtn">Become a Founding Family — $4.99 once</button>
@@ -5086,8 +5078,8 @@ const WORLDS = {
   space:  { id: 'space',  name: 'Space Station',  emoji: '🚀', subject: 'science', chip: 'Space', comingSoon: true, park: 'science', blurb: '🪐 Blast off — gravity, planets & space science!',
             sky: 0x161628, fog: 0x2A2A40, ground: [0x6A6F78, 0x5E636B, 0x767B84] }
 };
-const WORLD_ORDER = ['meadow', 'city', 'beach', 'west', 'costa', 'space'];
-const SCIENCE_WORLDS = ['west', 'costa', 'space'];   // the three worlds grouped under 🔬 Science Park
+const WORLD_ORDER = ['meadow', 'city', 'west'];   // only worlds that are open; no promises about others
+const SCIENCE_WORLDS = ['west'];
 /* Where each world places the (shared) shops. Reading Town clusters them into a
    downtown row along Main Street, just south of the Library, so kids can drive there. */
 const WORLD_LAYOUT = {
@@ -5385,7 +5377,7 @@ const BADGE_SETS = {
     { id: 'e_champ', n: 25, icon: '🏆', name: 'Spanish Champion' }
   ]
 };
-const BADGE_SUBJECTS = [['math', '🌳 Math Meadow'], ['reading', '🏘️ Reading Town'], ['spanish', '🏖️ Spanish Beach']];
+const BADGE_SUBJECTS = [['math', '🌳 Math Meadow'], ['reading', '🏘️ Reading Town']];
 const BADGES = BADGE_SETS.math;               // back-compat: HUD next-goal + math wearables
 const subjectOf = op => (op === 'reading' || op === 'spelling' || op === 'grammar' ? 'reading' : op === 'spanish' ? 'spanish' : 'math');
 function subjectSolved(subj, p) {             // how many problems solved in a given town
@@ -5679,7 +5671,7 @@ function openTravel() {
     const w = WORLDS[id], here = id === G.world, soon = worldComingSoon(id), locked = worldLocked(id);
     const b = document.createElement('button');
     b.className = 'travelBtn' + (here ? ' here' : (soon ? ' soon' : (locked ? ' locked' : '')));
-    const sub = here ? 'You are here now' : soon ? '🔜 Coming soon' : locked ? '🔒 Unlock for ' + PAY.price : (w.park === 'science' ? '🔬 ' + w.chip + ' • a Science Park world!' : 'Learn ' + w.chip + ' • build a house here');
+    const sub = here ? 'You are here now' : soon ? '🔜 Coming soon' : locked ? '🔒 Unlock for ' + PAY.price : (w.park === 'science' ? '🔬 ' + w.chip + '' : 'Learn ' + w.chip + ' • build a house here');
     b.innerHTML = '<span class="tEmoji">' + w.emoji + '</span><span class="tInfo"><b>' + w.name +
       '</b><small>' + sub + '</small></span>';
     if (here) b.disabled = true;
@@ -5763,7 +5755,7 @@ function doUnlock() {
   closeUnlock();
   renderWorldLocks();
   if (typeof Sound !== 'undefined' && Sound.fanfare) Sound.fanfare();
-  toast('🎉 You\'re a Founding Family! 🏘️ Reading Town is open — find a 🌀 portal to visit. Every future world & update is yours, free for life. 🏖️ Spanish Beach coming soon!', 5200);
+  toast('🎉 You\'re a Founding Family! 🏘️ Reading Town is open — find a 🌀 portal to visit. Every future world & update is yours, free for life.', 5200);
   if (G.running) setTimeout(openTravel, 300);     // re-open the travel chooser, now unlocked
 }
 /* reflect lock state on the homepage world picker */
