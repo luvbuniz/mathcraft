@@ -5928,9 +5928,9 @@ function renderGrownup() {
       html += '<div class="guSkillSub">No grammar yet — try the 🎬 Grammar Cinema.</div>';
     }
     // ===== 🇪🇸 SPANISH =====
-    html += sectionHead('🇪🇸 Spanish');
     const spTotal = p.spanFirstTotal || 0, spRight = p.spanFirstRight || 0;
-    if (spTotal > 0) {
+    if (spTotal > 0) {   // only for families who already have Spanish answers; that town is not open
+      html += sectionHead('🇪🇸 Spanish');
       const sv = Math.round(spRight / spTotal * 100);
       let vrate, vcol;
       if (spTotal < 6) { vrate = '🌱 Just getting started'; vcol = '#6c84a6'; }
@@ -5939,8 +5939,6 @@ function renderGrownup() {
       else { vrate = '🔴 Needs support — practice together'; vcol = '#c0392b'; }
       html += '<div class="guStats"><span>🗣️ Spanish: ' + sv + '% (first try)</span><span>🏪 ' + spRight + '/' + spTotal + '</span></div>';
       html += '<div class="guFocus" style="color:' + vcol + '">' + vrate + '</div>';
-    } else {
-      html += '<div class="guSkillSub">No Spanish yet — visit 🏪 El Mercadito in Spanish Beach.</div>';
     }
 
     card.innerHTML = html;
