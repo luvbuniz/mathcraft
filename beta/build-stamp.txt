@@ -1,4 +1,4 @@
-version=2026.12.24-qa1044
-commit=3ac9552d
-buildVersion=2026.12.24-qa1044-3ac9552d
-built=Thu Dec 24 14:21:54 EST 2026
+version=2026.12.31-beta-counts
+commit=2f8d0401
+buildVersion=2026.12.31-beta-counts-2f8d0401
+built=Thu Dec 31 16:59:11 EST 2026
